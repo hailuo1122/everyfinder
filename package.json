@@ -3,6 +3,27 @@
   "version": "0.1.0",
   "description": "EveryFinder — Finder-like Windows file manager with Everything-style search and a native CLI/MCP for AI agents",
   "license": "MIT",
+  "author": "cbzz",
+  "homepage": "https://github.com/hailuo1122/everyfinder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hailuo1122/everyfinder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hailuo1122/everyfinder/issues"
+  },
+  "keywords": [
+    "mcp",
+    "ai",
+    "agent",
+    "windows",
+    "file-manager",
+    "everything",
+    "tauri",
+    "rust",
+    "hex-editor",
+    "search"
+  ],
   "bin": {
     "everyfinder": "scripts/everyfinder.js"
   },
@@ -13,6 +34,9 @@
     "LICENSE",
     "SKILL.md"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build"

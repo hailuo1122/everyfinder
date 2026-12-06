@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* EveryFinder 的 npx 入口：
-   npx -y github:hailuo1122/everyfinder mcp     -> 作为 MCP server 启动
-   npx -y github:hailuo1122/everyfinder install -> 安装 GUI + 写入各 harness 的 MCP 配置
-   npx -y github:hailuo1122/everyfinder doctor  -> 检查安装状态
+   npx -y everyfinder mcp     -> 作为 MCP server 启动
+   npx -y everyfinder install -> 安装 GUI + 写入各 harness 的 MCP 配置
+   npx -y everyfinder doctor  -> 检查安装状态
 */
 const fs = require('fs');
 const os = require('os');
@@ -37,7 +37,7 @@ function bridgeInfo() {
 function runMcp() {
   const exe = exePath();
   if (!exe) {
-    console.error('找不到 EveryFinder.exe。先运行：npx -y github:' + REPO + ' install');
+    console.error('找不到 EveryFinder.exe。先运行：npx -y everyfinder install');
     process.exit(1);
   }
   const child = spawn(exe, ['--mcp'], { stdio: 'inherit' });
@@ -131,7 +131,7 @@ function runDoctor() {
   console.log(`可执行文件: ${exe || '未找到'}`);
   const bridge = bridgeInfo();
   console.log(`本地 API: ${bridge ? bridge.port + ' (token ' + String(bridge.token).slice(0, 8) + '…)' : '未就绪（GUI 未运行或接口关闭）'}`);
-  console.log(`MCP 启动命令: npx -y github:${REPO} mcp`);
+  console.log(`MCP 启动命令: npx -y everyfinder mcp`);
 }
 
 const cmd = (process.argv[2] || 'doctor').toLowerCase();
@@ -142,8 +142,8 @@ else {
   console.log(`EveryFinder for AI
 
 用法：
-  npx -y github:${REPO} install   安装 GUI 并配置各 harness 的 MCP
-  npx -y github:${REPO} mcp      以 MCP server 启动（供 harness 调用）
-  npx -y github:${REPO} doctor   检查安装状态
+  npx -y everyfinder install   安装 GUI 并配置各 harness 的 MCP
+  npx -y everyfinder mcp      以 MCP server 启动（供 harness 调用）
+  npx -y everyfinder doctor   检查安装状态
 `);
 }

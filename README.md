@@ -16,8 +16,8 @@ irm https://raw.githubusercontent.com/hailuo1122/everyfinder/main/install.ps1 | 
 给 AI harness 一键配置 MCP（Claude Code / Cursor / Windsurf / Cline / Gemini CLI / Continue）：
 
 ```powershell
-npx -y github:hailuo1122/everyfinder install
-npx -y github:hailuo1122/everyfinder doctor
+npx -y everyfinder install
+npx -y everyfinder doctor
 ```
 
 配置里写的是本机 `everyfinder.exe --mcp`；GUI 需要正在运行，且设置里「AI / MCP 接口」开启。

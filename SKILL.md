@@ -51,7 +51,7 @@ everyfinder --help
 
 ```powershell
 irm https://raw.githubusercontent.com/hailuo1122/everyfinder/main/install.ps1 | iex
-npx -y github:hailuo1122/everyfinder install
+npx -y everyfinder install
 ```
 
 配置：
