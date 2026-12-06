@@ -20,7 +20,9 @@ function exePath() {
   for (const p of candidates) if (fs.existsSync(p)) return p;
   if (process.platform === 'win32') {
     try {
-      const out = execFileSync('where', ['everyfinder.exe'], { encoding: 'utf8' });
+      const out = execFileSync('where', ['everyfinder.exe'], {
+        encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+      });
       return out.split(/\r?\n/).find((l) => l.trim())?.trim() || null;
     } catch {}
   }
