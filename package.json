@@ -1,0 +1,13 @@
+{
+  "name": "everyfinder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EveryFinder — Finder-like file manager for Windows with built-in ultra-fast search",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

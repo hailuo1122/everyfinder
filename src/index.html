@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EveryFinder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <header id="toolbar">
+      <div class="nav-btns">
+        <button id="btn-back" class="icon-btn" title="后退 (Alt+←)">
+          <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" title="前进 (Alt+→)">
+          <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-up" class="icon-btn" title="上一级 (Backspace)">
+          <svg viewBox="0 0 16 16"><path d="M8 13V4M4 7.5 8 3.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <nav id="crumbs" aria-label="路径"></nav>
+
+      <div class="toolbar-right">
+        <div id="search-box" title="搜索 (Ctrl+Space)">
+          <svg class="search-ico" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>搜索这台电脑</span>
+          <kbd>Ctrl+Space</kbd>
+        </div>
+        <div id="view-switch" role="group" aria-label="视图切换">
+          <button id="btn-columns" class="seg-btn" title="分栏视图">
+            <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" opacity=".9"/><rect x="6.2" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" opacity=".55"/><rect x="10.9" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" opacity=".3"/></svg>
+          </button>
+          <button id="btn-list" class="seg-btn" title="列表视图">
+            <svg viewBox="0 0 16 16"><path d="M5.5 4h9M5.5 8h9M5.5 12h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="2.4" cy="4" r="1" fill="currentColor"/><circle cx="2.4" cy="8" r="1" fill="currentColor"/><circle cx="2.4" cy="12" r="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <button id="btn-settings" class="icon-btn" title="设置">
+          <svg viewBox="0 0 16 16"><path d="M6.7 1.8h2.6l.4 1.5 1.2.7 1.5-.4 1.3 2.3-1.1 1v1.4l1.1 1-1.3 2.3-1.5-.4-1.2.7-.4 1.5H6.7l-.4-1.5-1.2-.7-1.5.4-1.3-2.3 1.1-1V6.9l-1.1-1 1.3-2.3 1.5.4 1.2-.7z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="8" cy="7.9" r="2.1" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </button>
+        <button id="btn-preview" class="icon-btn active" title="显示/隐藏预览面板">
+          <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.2 2.5v11" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="main">
+      <nav id="sidebar">
+        <div class="side-section">
+          <div class="side-title">快速访问</div>
+          <div id="side-quick"></div>
+        </div>
+        <div class="side-section">
+          <div class="side-title">此电脑</div>
+          <div id="side-drives"></div>
+        </div>
+      </nav>
+
+      <div id="content" tabindex="0"></div>
+
+      <aside id="preview" aria-label="预览">
+        <div id="preview-inner" class="hidden">
+          <div id="preview-icon"></div>
+          <div id="preview-name"></div>
+          <div id="preview-kind"></div>
+          <div id="preview-extra" class="hidden"></div>
+          <dl id="preview-meta"></dl>
+          <div id="preview-path"></div>
+        </div>
+        <div id="preview-empty">
+          <svg viewBox="0 0 20 20"><path d="M5 2.5h6.5L16 7v10.5H5z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M11.5 2.5V7H16" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>选中文件或文件夹，这里会显示详情</span>
+        </div>
+      </aside>
+    </div>
+
+    <footer id="statusbar">
+      <span id="status-left">
+        <span id="status-count"></span>
+        <span id="status-path"></span>
+      </span>
+      <span id="status-right">
+        <span id="index-dot" class="dot-snapshot"></span>
+        <span id="index-text"></span>
+        <button id="btn-admin" class="admin-btn hidden" title="重启为管理员，开启实时索引">以管理员运行</button>
+      </span>
+    </footer>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-backdrop"></div>
+    <div id="overlay-panel" role="dialog" aria-label="搜索">
+      <div id="overlay-input-row">
+        <svg class="search-ico" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.2 10.2 3.3 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="overlay-input" type="text" placeholder="搜索这台电脑 · 支持拼音 bg、ext:pdf、size:&gt;10mb、&quot;完整短语&quot;" spellcheck="false" autocomplete="off" />
+      </div>
+      <div id="overlay-status"></div>
+      <div id="overlay-results"></div>
+      <div id="overlay-footer">
+        <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
+        <div class="overlay-foot-right">
+          <button id="btn-search-mode" class="btn btn-small">搜内容</button>
+          <button id="btn-rescan" class="btn btn-small">刷新索引</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quicklook" class="hidden" role="dialog" aria-label="快速查看">
+    <div id="ql-backdrop"></div>
+    <div id="ql-panel">
+      <div id="ql-head">
+        <div class="ql-title">
+          <span id="ql-icon"></span>
+          <span id="ql-name"></span>
+        </div>
+        <div class="ql-head-right">
+          <button id="ql-view-toggle" class="ql-toggle hidden">源码</button>
+          <span id="ql-counter"></span>
+          <button id="ql-close" class="icon-btn" title="关闭 (Esc)">
+            <svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="ql-body">
+        <img id="ql-image" class="hidden" alt="" />
+        <pre id="ql-text" class="hidden"></pre>
+        <iframe id="ql-html" class="hidden" sandbox="" title="HTML 预览"></iframe>
+        <audio id="ql-audio" class="hidden" controls preload="metadata"></audio>
+        <video id="ql-video" class="hidden" controls preload="metadata"></video>
+        <div id="ql-hex" class="hidden">
+          <div id="ql-hex-toolbar">
+            <button id="ql-hex-prev" class="btn btn-small">← 上一页</button>
+            <span id="ql-hex-range"></span>
+            <button id="ql-hex-next" class="btn btn-small">下一页 →</button>
+            <button id="ql-hex-edit" class="btn btn-small">编辑此文件</button>
+          </div>
+          <pre id="ql-hex-data"></pre>
+        </div>
+        <div id="ql-meta" class="hidden">
+          <div id="ql-meta-icon"></div>
+          <dl id="ql-meta-list"></dl>
+        </div>
+        <div id="ql-loading">读取中…</div>
+      </div>
+      <div id="ql-foot">↑↓ 切换文件 · 音视频点一下播放、可拖进度 · 空格 / Esc 关闭</div>
+    </div>
+  </div>
+
+  <div id="hex-editor" class="hidden" role="dialog" aria-label="十六进制编辑器">
+    <div id="hex-backdrop"></div>
+    <div id="hex-panel">
+      <div id="hex-head">
+        <div class="ql-title">
+          <span id="hex-icon"></span>
+          <span id="hex-title"></span>
+        </div>
+        <div class="hex-head-right">
+          <span id="hex-status"></span>
+          <button id="hex-save" class="btn btn-small">保存 Ctrl+S</button>
+          <button id="hex-reload" class="btn btn-small">重新读取</button>
+          <button id="hex-close" class="icon-btn" title="关闭 (Esc)">
+            <svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="hex-toolbar">
+        <button id="hex-prev" class="btn btn-small">← 上一页</button>
+        <span id="hex-range"></span>
+        <button id="hex-next" class="btn btn-small">下一页 →</button>
+        <span id="hex-tip">点一下字节就能改 · 十六进制输两位，ASCII 输一个字符</span>
+      </div>
+      <div id="hex-body"><div id="hex-dump"></div></div>
+      <div id="hex-foot">↑↓←→ 移动光标 · Enter 确认 · Esc 取消编辑 / 关闭 · Ctrl+S 写回文件</div>
+    </div>
+  </div>
+
+  <div id="ctx-menu" class="hidden"></div>
+
+  <div id="modal-mask" class="hidden">
+    <div id="props-modal" role="dialog" aria-label="属性">
+      <h2 id="props-title">属性</h2>
+      <dl id="props-body"></dl>
+      <button id="props-close" class="btn">关闭</button>
+    </div>
+  </div>
+
+  <div id="settings-mask" class="hidden">
+    <div id="settings-modal" role="dialog" aria-label="设置">
+      <div class="settings-head">
+        <h2>设置</h2>
+        <button id="settings-close" class="icon-btn" title="关闭">
+          <svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="settings-body">
+        <section>
+          <h3>索引范围</h3>
+          <div id="settings-roots"></div>
+          <p class="hint">只扫勾选的盘。改动后刷新索引才生效。</p>
+        </section>
+        <section>
+          <h3>排除规则</h3>
+          <textarea id="settings-excludes" rows="3" spellcheck="false"></textarea>
+          <p class="hint">一行一条，路径里包含这段文字就跳过。</p>
+        </section>
+        <section class="settings-line">
+          <div><h3>刷新间隔</h3><p class="hint">快照模式下的自动重建周期。</p></div>
+          <select id="settings-refresh">
+            <option value="30">30 秒</option>
+            <option value="60">1 分钟</option>
+            <option value="300">5 分钟</option>
+            <option value="900">15 分钟</option>
+          </select>
+        </section>
+        <section class="settings-line">
+          <div><h3>开机启动</h3><p class="hint">登录 Windows 后自动打开 EveryFinder。</p></div>
+          <label class="switch"><input type="checkbox" id="settings-autostart" /> <span>启用</span></label>
+        </section>
+        <section>
+          <div class="settings-line">
+            <div><h3>AI 操作记录</h3><p class="hint">最近 100 次 MCP / API 调用，含参数与结果。</p></div>
+            <div>
+              <button id="settings-audit" class="btn btn-small">查看</button>
+              <button id="settings-audit-clear" class="btn btn-small">清空</button>
+            </div>
+          </div>
+          <pre id="settings-audit-list" class="hidden"></pre>
+        </section>
+        <section class="settings-line">
+          <div>
+            <h3>AI / MCP 接口</h3>
+            <p class="hint">开放本机 API 给 AI 调用：搜索、打开文件、改十六进制。仅监听 127.0.0.1。</p>
+            <p class="hint" id="settings-api-info"></p>
+          </div>
+          <label class="switch"><input type="checkbox" id="settings-api" /> <span>启用</span></label>
+        </section>
+      </div>
+      <div class="settings-foot">
+        <span id="settings-msg"></span>
+        <button id="settings-save" class="btn btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="transfer-progress" class="hidden">
+    <div class="tp-row"><span id="tp-name"></span><span id="tp-pct"></span></div>
+    <div class="tp-bar"><i id="tp-fill"></i></div>
+    <div id="tp-detail"></div>
+  </div>
+
+  <div id="conflict-mask" class="hidden">
+    <div id="conflict-modal" role="dialog" aria-label="同名冲突">
+      <h2>目标位置已有同名项</h2>
+      <p id="conflict-list"></p>
+      <div class="conflict-actions">
+        <button class="btn" data-strategy="keep-both">保留两者</button>
+        <button class="btn" data-strategy="replace">替换</button>
+        <button class="btn" data-strategy="skip">跳过</button>
+        <button class="btn" id="conflict-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

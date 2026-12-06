@@ -1,0 +1,11 @@
+# EveryFinder 项目级 cargo 配置：使用 rsproxy.cn 国内镜像
+# （sparse 索引，只下载需要的元数据，比全量索引快得多）
+
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+git-fetch-with-cli = true
