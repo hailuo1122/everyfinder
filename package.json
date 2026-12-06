@@ -1,8 +1,18 @@
 {
   "name": "everyfinder",
   "version": "0.1.0",
-  "private": true,
-  "description": "EveryFinder — Finder-like file manager for Windows with built-in ultra-fast search",
+  "description": "EveryFinder — Finder-like Windows file manager with Everything-style search and a native CLI/MCP for AI agents",
+  "license": "MIT",
+  "bin": {
+    "everyfinder": "scripts/everyfinder.js"
+  },
+  "files": [
+    "scripts/everyfinder.js",
+    "install.ps1",
+    "README.md",
+    "LICENSE",
+    "SKILL.md"
+  ],
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build"

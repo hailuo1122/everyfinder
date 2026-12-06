@@ -47,6 +47,13 @@ everyfinder --help
 
 ## MCP 工具（只保留差异化的）
 
+如果用户还没装 EveryFinder，先让他跑：
+
+```powershell
+irm https://raw.githubusercontent.com/hailuo1122/everyfinder/main/install.ps1 | iex
+npx -y github:hailuo1122/everyfinder install
+```
+
 配置：
 
 ```json

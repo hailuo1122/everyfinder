@@ -4,6 +4,24 @@
 
 EveryFinder 是一个 Windows 原生质感的文件管理器（分栏视图、Mica、键盘优先），内置类 Everything 的极速索引。对 AI 的定位很克制：**不重复 agent 自带的文件读写**，只补它做不到的部分——整盘索引、内容全文检索、上下文打包、二进制字节级修改、跨工具撤销与审计。
 
+## 安装
+
+```powershell
+# 一键安装（portable，含开始菜单快捷方式）
+irm https://raw.githubusercontent.com/hailuo1122/everyfinder/main/install.ps1 | iex
+```
+
+或者从 [Releases](https://github.com/hailuo1122/everyfinder/releases) 下载 `EveryFinder-0.1.0-portable.zip` 解压即用。
+
+给 AI harness 一键配置 MCP（Claude Code / Cursor / Windsurf / Cline / Gemini CLI / Continue）：
+
+```powershell
+npx -y github:hailuo1122/everyfinder install
+npx -y github:hailuo1122/everyfinder doctor
+```
+
+配置里写的是本机 `everyfinder.exe --mcp`；GUI 需要正在运行，且设置里「AI / MCP 接口」开启。
+
 ## 核心特性
 
 - **分栏 / 列表视图**：访达式逐层深入，横向推入；虚拟滚动，5000 项只挂几十个 DOM 节点
